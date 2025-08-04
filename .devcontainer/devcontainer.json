@@ -1,15 +1,24 @@
 {
-  "name": "appsolve application blocks nodejs starter",
+  "name": "AppSolve Application Blocks - Storage Azure Blob",
   "build": {
     "dockerfile": "Dockerfile"
   },
-  "forwardPorts": [],    
+  "forwardPorts": [
+    8000
+  ],
+	"features": {
+		"ghcr.io/devcontainers/features/azure-cli:1": {}
+	},    
   "customizations": {
     "vscode": {
       "settings": {
         "prettier.printWidth": 120,
         "terminal.integrated.shell.linux": "/bin/bash",
         "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "[python]": {
+          "editor.formatOnSave": true,
+          "editor.defaultFormatter": "ms-python.black-formatter",
+        },
 				"[typescript]": {
 					"editor.formatOnSave": true
 				},
@@ -19,14 +28,25 @@
 				"[json]": {
 					"editor.formatOnSave": true
 				},            
-      "workbench.iconTheme": "material-icon-theme"        
+      "workbench.iconTheme": "material-icon-theme",
+				"azurite.location": "_azurite"        
       },
       "extensions": [
+				"dsznajder.es7-react-js-snippets",
 				"esbenp.prettier-vscode",        
         "PKief.material-icon-theme",
         "GitHub.copilot", // GitHub Copilot
-        "humao.rest-client"
-      ]
+        "ms-azuretools.vscode-docker", // Docker
+        "humao.rest-client",
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.black-formatter",
+				"ms-azuretools.vscode-azurefunctions",
+				"ms-azuretools.vscode-azurestaticwebapps",
+				"ms-azuretools.vscode-azurestorage"        
+      ],
     }
-  }
+  },
+	"initializeCommand": "bash .devcontainer/pre_start_script.sh",
+	"postStartCommand": "bash .devcontainer/post_start_script.sh"
 }
